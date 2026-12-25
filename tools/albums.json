@@ -1,0 +1,352 @@
+[
+    {
+        "rank":  1,
+        "year":  1971,
+        "artist":  "Marvin Gaye",
+        "title":  "What\u0027s Going On",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/76/36/2d/76362d74-cb7a-8ef9-104e-cde1d858e9a9/20UMGIM95279.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  2,
+        "year":  1966,
+        "artist":  "The Beach Boys",
+        "title":  "Pet Sounds",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/35/bb/c4/35bbc4eb-9387-97b0-b138-64b7a949ea43/13UABIM03512.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  3,
+        "year":  1971,
+        "artist":  "Joni Mitchell",
+        "title":  "Blue",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/00/a2/43/00a24363-cf69-bfd2-a26a-a042d57ab141/075992719926.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  4,
+        "year":  1976,
+        "artist":  "Stevie Wonder",
+        "title":  "Songs in the Key of Life",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d1/f4/bb/d1f4bbe5-bac3-2cdb-eebb-bb30b0fbde4e/19UMGIM40715.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  5,
+        "year":  1969,
+        "artist":  "The Beatles",
+        "title":  "Abbey Road",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/48/53/43/485343e3-dd6a-0034-faec-f4b6403f8108/13UMGIM63890.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  6,
+        "year":  1991,
+        "artist":  "Nirvana",
+        "title":  "Nevermind",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/95/fd/b9/95fdb9b2-6d2b-92a6-97f2-51c1a6d77f1a/00602527874609.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  7,
+        "year":  1977,
+        "artist":  "Fleetwood Mac",
+        "title":  "Rumours",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/13/ba/4d13bac3-d3d5-7581-2c74-034219eadf2b/081227970949.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  8,
+        "year":  1984,
+        "artist":  "Prince and The Revolution",
+        "title":  "Purple Rain",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  9,
+        "year":  1975,
+        "artist":  "Bob Dylan",
+        "title":  "Blood on the Tracks",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/34/6e/4d/346e4d1c-c9ef-cf7f-96d9-aad97286febb/074643323529.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  10,
+        "year":  1998,
+        "artist":  "Lauryn Hill",
+        "title":  "The Miseducation of Lauryn Hill",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/09/6b/55/096b55c4-ee8f-23bd-df8f-0ca0821f3028/886446727189.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  11,
+        "year":  1966,
+        "artist":  "The Beatles",
+        "title":  "Revolver",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/97/f4/3a/97f43ab4-9fdf-7a41-e430-7c6c313f3883/13UMGIM63887.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  12,
+        "year":  1982,
+        "artist":  "Michael Jackson",
+        "title":  "Thriller",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/4f/fd/324ffda2-9e51-8f6a-0c2d-c6fd2b41ac55/074643811224.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  13,
+        "year":  1967,
+        "artist":  "Aretha Franklin",
+        "title":  "I Never Loved a Man the Way I Love You",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d1/31/ee/d131eec4-614c-d661-b580-3dc32b8547e8/603497896622.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  14,
+        "year":  1972,
+        "artist":  "The Rolling Stones",
+        "title":  "Exile on Main St.",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b6/7b/df/b67bdff8-4e30-d46d-e869-fc0f38462f4c/08UMGIM15728.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  15,
+        "year":  1988,
+        "artist":  "Public Enemy",
+        "title":  "It Takes a Nation of Millions to Hold Us Back",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9f/49/d0/9f49d09b-6842-081e-8cec-67b19a686397/06UMGIM18700.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  16,
+        "year":  1979,
+        "artist":  "The Clash",
+        "title":  "London Calling",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/93/cb/20/93cb201b-154b-7b74-a10b-48fbef9b3281/888880348937.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  17,
+        "year":  2010,
+        "artist":  "Kanye West",
+        "title":  "My Beautiful Dark Twisted Fantasy",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/37/da/7c/37da7cc5-2b6f-9bb8-30ba-8a8c3be3e16a/00602527584973.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  18,
+        "year":  1965,
+        "artist":  "Bob Dylan",
+        "title":  "Highway 61 Revisited",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f8/ff/c0/f8ffc056-55b4-2033-657d-32492d1eea25/827969239926.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  19,
+        "year":  2015,
+        "artist":  "Kendrick Lamar",
+        "title":  "To Pimp a Butterfly",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/b5/a6/91/b5a69171-5232-3d5b-9c15-8963802f83dd/15UMGIM15814.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  20,
+        "year":  2000,
+        "artist":  "Radiohead",
+        "title":  "Kid A",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/bd/8e/13/bd8e1358-b367-a689-cb84-cebd0b067dc4/634904078263.png/600x600bb.jpg"
+    },
+    {
+        "rank":  21,
+        "year":  1975,
+        "artist":  "Bruce Springsteen",
+        "title":  "Born to Run",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0a/02/f7/0a02f7a1-ca2a-c0d7-7192-50314971721f/884977157031.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  22,
+        "year":  1994,
+        "artist":  "The Notorious B.I.G.",
+        "title":  "Ready to Die",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f8/6a/3d/f86a3db0-d518-cd49-c0c9-25e767ae0a6d/075679456861.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  23,
+        "year":  1967,
+        "artist":  "The Velvet Underground \u0026 Nico",
+        "title":  "The Velvet Underground \u0026 Nico",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/92/93/39/9293397f-a707-237e-ec7e-0ca613a67e3c/06UMGIM04143.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  24,
+        "year":  1967,
+        "artist":  "The Beatles",
+        "title":  "Sgt. Pepper\u0027s Lonely Hearts Club Band",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/64/85/d2/6485d219-91ac-5481-2668-7eab1320436d/21UMGIM57007.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  25,
+        "year":  1971,
+        "artist":  "Carole King",
+        "title":  "Tapestry",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/68/b6/0e/68b60e89-9d41-e8a1-bba2-05c750f0832b/dj.hwpyamqm.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  26,
+        "year":  1975,
+        "artist":  "Patti Smith",
+        "title":  "Horses",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0b/cd/a8/0bcda80a-0046-aa13-1416-71d844dfb711/886445500394.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  27,
+        "year":  1993,
+        "artist":  "Wu-Tang Clan",
+        "title":  "Enter the Wu-Tang (36 Chambers)",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/20/1f/8c201f03-7617-2d8b-3d8d-e0ba2d55041b/196872123784.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  28,
+        "year":  2000,
+        "artist":  "D\u0027Angelo",
+        "title":  "Voodoo",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e9/b9/9e/e9b99e73-58a5-1e31-f57c-b11e78419dcf/16UMGIM86249.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  29,
+        "year":  1968,
+        "artist":  "The Beatles",
+        "title":  "The Beatles (The White Album)",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fa/5b/89/fa5b898d-bad6-e053-4195-260e5c74f2bb/00602567725466.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  30,
+        "year":  1967,
+        "artist":  "The Jimi Hendrix Experience",
+        "title":  "Are You Experienced",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/00/67/45/006745f5-95d5-5a06-35ed-d515e9cfd7d8/dj.tbwlxwoh.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  31,
+        "year":  1959,
+        "artist":  "Miles Davis",
+        "title":  "Kind of Blue",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music/7f/9f/d6/mzi.vtnaewef.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  32,
+        "year":  2016,
+        "artist":  "Beyoncé",
+        "title":  "Lemonade",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3b/3c/65/3b3c6590-55e0-9a55-2e1d-96af51343117/886447691168.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  33,
+        "year":  2006,
+        "artist":  "Amy Winehouse",
+        "title":  "Back to Black",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/cf/3f/09/cf3f0994-980d-d8ed-088d-ae89af256b73/15UMGIM24224.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  34,
+        "year":  1973,
+        "artist":  "Stevie Wonder",
+        "title":  "Innervisions",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ff/c2/5f/ffc25f04-cb3b-b56e-dd28-8b77ae63e613/00602537070824.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  35,
+        "year":  1965,
+        "artist":  "The Beatles",
+        "title":  "Rubber Soul",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d2/c0/2b/d2c02b49-76e8-a0dc-9311-e9c3644138ed/26UMGIM15219.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  36,
+        "year":  1979,
+        "artist":  "Michael Jackson",
+        "title":  "Off the Wall",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/fe/a3/0cfea324-57c1-d530-5248-9bb591bbd7bf/074643574525.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  37,
+        "year":  1992,
+        "artist":  "Dr. Dre",
+        "title":  "The Chronic",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/22/55/6c/22556ce7-92fb-3a7a-af98-33b0e4bed0d8/23UMGIM07603.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  38,
+        "year":  1966,
+        "artist":  "Bob Dylan",
+        "title":  "Blonde on Blonde",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/20/9d/bf/209dbf58-f698-7181-33de-0c29480beba0/074640084126.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  39,
+        "year":  1980,
+        "artist":  "Talking Heads",
+        "title":  "Remain in Light",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music/87/5f/5b/mzi.zzquknhm.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  40,
+        "year":  1972,
+        "artist":  "David Bowie",
+        "title":  "The Rise and Fall of Ziggy Stardust and the Spiders From Mars",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/5f/fa/56/5ffa56c2-ea1f-7a17-6bad-192ff9b6476d/825646124206.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  41,
+        "year":  1969,
+        "artist":  "The Rolling Stones",
+        "title":  "Let It Bleed",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/69/64/67/696467fe-9ed1-b65e-1016-a10d07e6464d/20UMGIM14087.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  42,
+        "year":  1997,
+        "artist":  "Radiohead",
+        "title":  "OK Computer",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/07/60/ba/0760ba0f-148c-b18f-d0ff-169ee96f3af5/634904078164.png/600x600bb.jpg"
+    },
+    {
+        "rank":  43,
+        "year":  1991,
+        "artist":  "A Tribe Called Quest",
+        "title":  "The Low End Theory",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e0/14/c8/e014c80a-425b-e01a-1124-cee985bcb5e6/dj.qafpkddz.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  44,
+        "year":  1994,
+        "artist":  "Nas",
+        "title":  "Illmatic",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b9/eb/cc/b9ebccbc-5ba4-2cdb-5332-b065739abd9a/886444567619.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  45,
+        "year":  1987,
+        "artist":  "Prince",
+        "title":  "Sign \"☮\" the Times",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a9/52/38/a95238ab-10f9-e407-4bc8-755148d32d65/886448874546.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  46,
+        "year":  1986,
+        "artist":  "Paul Simon",
+        "title":  "Graceland",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a7/73/c1/a773c1f0-281c-324c-204f-540444080ea8/886443445697.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  47,
+        "year":  1976,
+        "artist":  "Ramones",
+        "title":  "Ramones",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/eb/c0/ab/ebc0ab80-e4df-08fd-64fd-e3c464e6c607/603497909629.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  48,
+        "year":  1977,
+        "artist":  "Bob Marley \u0026 The Wailers",
+        "title":  "Exodus",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/23/fa/f8/23faf820-c4fa-2bf1-d672-846971f5cf5c/06UMGIM31355.rgb.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  49,
+        "year":  1998,
+        "artist":  "OutKast",
+        "title":  "Aquemini",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0e/48/dd/0e48dd9a-07c9-46de-a838-b4ddb4e508a7/886448814191.jpg/600x600bb.jpg"
+    },
+    {
+        "rank":  50,
+        "year":  2001,
+        "artist":  "Jay-Z",
+        "title":  "The Blueprint",
+        "cover":  "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/19/c0/e3/19c0e3b6-4c2f-17ee-2a4a-6e2208de8aa6/00857366006951.rgb.jpg/600x600bb.jpg"
+    }
+]

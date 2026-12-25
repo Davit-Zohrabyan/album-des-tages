@@ -1,0 +1,50 @@
+1|1971|Marvin Gaye|What's Going On
+2|1966|The Beach Boys|Pet Sounds
+3|1971|Joni Mitchell|Blue
+4|1976|Stevie Wonder|Songs in the Key of Life
+5|1969|The Beatles|Abbey Road
+6|1991|Nirvana|Nevermind|https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/95/fd/b9/95fdb9b2-6d2b-92a6-97f2-51c1a6d77f1a/00602527874609.rgb.jpg/600x600bb.jpg
+7|1977|Fleetwood Mac|Rumours
+8|1984|Prince and The Revolution|Purple Rain
+9|1975|Bob Dylan|Blood on the Tracks
+10|1998|Lauryn Hill|The Miseducation of Lauryn Hill
+11|1966|The Beatles|Revolver
+12|1982|Michael Jackson|Thriller
+13|1967|Aretha Franklin|I Never Loved a Man the Way I Love You
+14|1972|The Rolling Stones|Exile on Main St.|https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b6/7b/df/b67bdff8-4e30-d46d-e869-fc0f38462f4c/08UMGIM15728.rgb.jpg/600x600bb.jpg
+15|1988|Public Enemy|It Takes a Nation of Millions to Hold Us Back|https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9f/49/d0/9f49d09b-6842-081e-8cec-67b19a686397/06UMGIM18700.rgb.jpg/600x600bb.jpg
+16|1979|The Clash|London Calling
+17|2010|Kanye West|My Beautiful Dark Twisted Fantasy
+18|1965|Bob Dylan|Highway 61 Revisited
+19|2015|Kendrick Lamar|To Pimp a Butterfly
+20|2000|Radiohead|Kid A
+21|1975|Bruce Springsteen|Born to Run
+22|1994|The Notorious B.I.G.|Ready to Die
+23|1967|The Velvet Underground & Nico|The Velvet Underground & Nico
+24|1967|The Beatles|Sgt. Pepper's Lonely Hearts Club Band
+25|1971|Carole King|Tapestry
+26|1975|Patti Smith|Horses
+27|1993|Wu-Tang Clan|Enter the Wu-Tang (36 Chambers)
+28|2000|D'Angelo|Voodoo
+29|1968|The Beatles|The Beatles (The White Album)
+30|1967|The Jimi Hendrix Experience|Are You Experienced
+31|1959|Miles Davis|Kind of Blue
+32|2016|Beyoncé|Lemonade
+33|2006|Amy Winehouse|Back to Black
+34|1973|Stevie Wonder|Innervisions
+35|1965|The Beatles|Rubber Soul
+36|1979|Michael Jackson|Off the Wall
+37|1992|Dr. Dre|The Chronic|https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/22/55/6c/22556ce7-92fb-3a7a-af98-33b0e4bed0d8/23UMGIM07603.rgb.jpg/600x600bb.jpg
+38|1966|Bob Dylan|Blonde on Blonde
+39|1980|Talking Heads|Remain in Light
+40|1972|David Bowie|The Rise and Fall of Ziggy Stardust and the Spiders From Mars
+41|1969|The Rolling Stones|Let It Bleed
+42|1997|Radiohead|OK Computer
+43|1991|A Tribe Called Quest|The Low End Theory|https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e0/14/c8/e014c80a-425b-e01a-1124-cee985bcb5e6/dj.qafpkddz.jpg/600x600bb.jpg
+44|1994|Nas|Illmatic
+45|1987|Prince|Sign "☮" the Times|https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a9/52/38/a95238ab-10f9-e407-4bc8-755148d32d65/886448874546.jpg/600x600bb.jpg
+46|1986|Paul Simon|Graceland
+47|1976|Ramones|Ramones
+48|1977|Bob Marley & The Wailers|Exodus
+49|1998|OutKast|Aquemini
+50|2001|Jay-Z|The Blueprint
