@@ -1,0 +1,37 @@
+{
+  "rules": {
+    "groups": {
+      "$g": {
+        ".validate": "$g.matches(/^[A-HJ-NP-Z2-9]{8}$/)",
+        "created": {
+          ".read": "auth != null",
+          ".write": "auth != null && !data.exists() && newData.exists()",
+          ".validate": "newData.val() === now"
+        },
+        "members": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('groups').child($g).child('created').exists()",
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+          }
+        },
+        "days": {
+          "$d": {
+            ".read": "auth != null && data.child(auth.uid).child('s').isNumber()",
+            ".validate": "$d.matches(/^d([1-9]|[1-4][0-9]|50)$/)",
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && root.child('groups').child($g).child('members').child(auth.uid).exists()",
+              ".validate": "newData.hasChildren(['t'])",
+              "s": { ".validate": "newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4 || newData.val() === 5" },
+              "n": { ".validate": "newData.isString() && newData.val().length <= 500" },
+              "h": { ".validate": "newData.isBoolean()" },
+              "t": { ".validate": "newData.isNumber()" },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

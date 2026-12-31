@@ -53,6 +53,7 @@ let renderId = 0;
 async function renderStage() {
   const id = ++renderId;
   const nodes = [];
+  Notes.clear();
   const i = selected ?? (count > 0 && !finished() ? count - 1 : null);
   if (i === null) {
     const done = count > 0;
@@ -68,6 +69,7 @@ async function renderStage() {
       if (id === renderId) $('stage').replaceChildren(el('p', { textContent: 'Das Album konnte nicht geladen werden. Bitte öffne die App über den https-Link neu.' }));
       return;
     }
+    if (id !== renderId) return;
     if (selected !== null) {
       nodes.push(el('button', { className: 'back', textContent: finished() ? 'Zurück zur Übersicht' : 'Zurück zum heutigen Album', onclick: () => select(null) }));
     }
@@ -81,7 +83,8 @@ async function renderStage() {
       el('nav', { className: 'links', ariaLabel: 'Album suchen bei' },
         link('Spotify', `https://open.spotify.com/search/${q}/albums`),
         link('Apple Music', `https://music.apple.com/de/search?term=${q}`),
-        link('YouTube Music', `https://music.youtube.com/search?q=${q}`)));
+        link('YouTube Music', `https://music.youtube.com/search?q=${q}`)),
+      Notes.panel(i));
   }
   if (id === renderId) $('stage').replaceChildren(...nodes);
 }
@@ -113,9 +116,15 @@ let wasFinished = false;
 function tick() {
   const now = new Date(), n = revealedCount(now), f = finished();
   if (n !== count || f !== wasFinished) {
-    count = n; wasFinished = f; selected = null;
+    // Do not pull the day away from somebody who is writing a note at midnight.
+    const typing = document.activeElement?.tagName === 'TEXTAREA' && count > 0;
+    const keep = typing ? selected ?? count - 1 : null;
+    count = n; wasFinished = f; selected = keep;
     $('progress').textContent = n ? `Tag ${n} von ${TOTAL}` : `${TOTAL} Tage, ${TOTAL} Alben`;
-    renderStage();
+    renderStage().then(() => {
+      const note = typing && $('stage').querySelector('textarea');
+      if (note) { note.focus({ preventScroll: true }); note.selectionStart = note.selectionEnd = note.value.length; }
+    });
     renderGrid();
   }
   $('next').hidden = n === TOTAL;
@@ -127,6 +136,7 @@ function tick() {
   }
 }
 tick();
+Notes.start();
 setInterval(tick, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 

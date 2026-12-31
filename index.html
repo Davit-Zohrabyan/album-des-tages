@@ -20,8 +20,9 @@
     <h1>Album des Tages</h1>
     <p id="progress"></p>
   </header>
-  <section id="stage" aria-live="polite"></section>
+  <section id="stage"></section>
   <p id="next" hidden><span id="next-label"></span> <time id="countdown"></time></p>
+  <section id="group" hidden></section>
   <section id="history">
     <h2>Rückblick</h2>
     <p id="history-hint"></p>
@@ -30,6 +31,8 @@
 </main>
 <noscript>Diese App braucht JavaScript.</noscript>
 <script src="data.js"></script>
+<script src="config.js"></script>
+<script src="notes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -9,6 +9,18 @@
 
 Aus WhatsApp heraus öffnet sich der Link manchmal in einem eingebauten Browser. Dann zuerst in Safari bzw. Chrome öffnen.
 
+## Gemeinsam bewerten
+
+Sterne, Notizen und Gehört-Häkchen liegen zuerst auf dem Handy und werden über Firebase mit der Gruppe geteilt. Die Einträge der anderen gibt die Datenbank erst heraus, wenn man das Album selbst bewertet hat.
+
+1. In der [Firebase-Konsole](https://console.firebase.google.com) ein Projekt im kostenlosen Spark-Tarif anlegen.
+2. **Authentication** → Anmeldemethode → **Anonym** aktivieren.
+3. **Realtime Database** im gesperrten Modus anlegen (Belgien, europe-west1), unter „Regeln“ den Inhalt von `database.rules.json` veröffentlichen.
+4. Eine Web-App hinzufügen, `apiKey` und `databaseURL` in `config.js` eintragen.
+5. `sh tools/test-rules.sh` prüft die Regeln gegen das echte Projekt.
+
+Ohne diese Einrichtung bleiben die Einträge nur auf dem eigenen Handy.
+
 ## Technik
 
 Statische Web-App ohne Server. `data.js` enthält pro Tag einen verschlüsselten Eintrag, der Schlüssel ergibt sich aus dem Datum. Das verhindert versehentliches Spoilern, aber kein absichtliches Spicken.
