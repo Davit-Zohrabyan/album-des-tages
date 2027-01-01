@@ -5,9 +5,10 @@ const Notes = (() => {
   const KEY = 'notes-v1', CODE = /^[A-HJ-NP-Z2-9]{8}$/;
   const enabled = !!(FIREBASE.apiKey && FIREBASE.databaseURL);
   // entries: day index -> { s: stars, n: note, h: heard, t: changed, dirty }
-  const state = Object.assign({ name: '', group: '', memberDirty: false, auth: null, members: {}, entries: {}, others: {}, heard: {}, heardSynced: false }, read());
+  const state = Object.assign({ name: '', group: '', memberDirty: false, auth: null, members: {}, entries: {}, others: {}, heard: {}, heardSynced: false, linked: false }, read());
   let current = null; // refs of the panel on screen
   let problem = '';
+  let linking = false; // no sync while this device switches accounts
 
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
   function store() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.error(e); } }
@@ -56,7 +57,7 @@ const Notes = (() => {
   // --- Sync ---
   let running = null, again = false;
   function sync() {
-    if (!enabled || !state.group) return Promise.resolve();
+    if (!enabled || !state.group || linking) return Promise.resolve();
     if (running) { again = true; return running; }
     return running = (async () => {
       do { again = false; await syncOnce(); } while (again && !problem);
@@ -81,12 +82,19 @@ const Notes = (() => {
       }
       const i = current?.day;
       if (i !== undefined) {
-        const rated = state.entries[i]?.s && !state.entries[i].dirty;
+        const clean = () => !state.entries[i]?.dirty;
+        // A linked device may have rated on our behalf; the database refuses (401) if nobody has.
+        const rated = clean() && (state.entries[i]?.s || state.linked);
         const [heard, members, day] = await Promise.all([
-          db('GET', `/heard/d${i + 1}`), db('GET', '/members'), rated ? db('GET', `/days/d${i + 1}`) : null]);
-        if (state.group !== group) return;
+          db('GET', `/heard/d${i + 1}`), db('GET', '/members'), rated ? db('GET', `/days/d${i + 1}`).catch(e => { if (e.status === 401 && state.linked) return null; throw e; }) : null]);
+        if (state.group !== group || state.auth?.uid !== uid) return;
         state.heard[i] = heard || {};
         state.members = members || {};
+        if (state.linked && clean()) {
+          const mine = day?.[uid], e = state.entries[i];
+          if (mine && mine.t > (e?.t || 0)) state.entries[i] = { s: mine.s, n: mine.n || '', h: !!mine.h, t: mine.t };
+          else if (!!state.heard[i][uid] !== !!e?.h) state.entries[i] = { ...e, h: !!state.heard[i][uid], t: e?.t || 1 };
+        }
         if (rated) {
           delete day?.[uid];
           state.others[i] = day || {};
@@ -123,7 +131,7 @@ const Notes = (() => {
     const note = el('textarea', { rows: 3, maxLength: 500, value: e.n || '', placeholder: 'Lieblingslied, Eindruck, Verriss …', oninput: () => change(i, { n: note.value }) });
     const status = el('p', { className: 'hint', role: 'status' }), others = el('div', { className: 'others' });
     const listeners = el('div', { className: 'listeners', role: 'status' });
-    current = { day: i, rating, heard, listeners, status, others };
+    current = { day: i, note, rating, heard, listeners, status, others };
     refresh();
     sync();
     return el('section', { className: 'notes' },
@@ -135,7 +143,11 @@ const Notes = (() => {
   function refresh() {
     if (!current) return;
     const i = current.day, e = state.entries[i] || {};
-    [...current.rating.children].forEach((l, k) => l.classList.toggle('on', k < (e.s || 0)));
+    [...current.rating.children].forEach((l, k) => {
+      l.classList.toggle('on', k < (e.s || 0));
+      l.firstChild.checked = e.s === k + 1;
+    });
+    if (document.activeElement !== current.note && current.note.value !== (e.n || '')) current.note.value = e.n || '';
     current.heard.checked = !!e.h;
     current.status.textContent = !e.t ? ''
       : !enabled || !state.group ? 'Auf diesem Handy gespeichert.'
@@ -192,12 +204,87 @@ const Notes = (() => {
     refresh();
     sync();
   }
+  // --- Second device: both use the same account ---
+  async function deviceLink() {
+    const { refresh } = await signIn();
+    state.linked = true;
+    store();
+    const bytes = new TextEncoder().encode(JSON.stringify({ g: state.group, n: state.name, r: refresh }));
+    // After the #, so it is never sent to the web server.
+    return `${location.origin}${location.pathname}#geraet=${btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+  }
+  function parseLink(text) {
+    try {
+      const raw = atob(text.trim().replace(/^.*#geraet=/s, '').replace(/-/g, '+').replace(/_/g, '/'));
+      const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw, c => c.charCodeAt(0))));
+      return CODE.test(j.g) && j.n && j.r ? j : null;
+    } catch { return null; }
+  }
+  async function connect({ g, n, r }) {
+    linking = true;
+    try {
+      if (running) await running;
+      const j = await post(`https://securetoken.googleapis.com/v1/token?key=${FIREBASE.apiKey}`,
+        new URLSearchParams({ grant_type: 'refresh_token', refresh_token: r }).toString(), 'application/x-www-form-urlencoded');
+      const auth = { uid: j.user_id, token: j.id_token, refresh: j.refresh_token, expires: Date.now() + j.expires_in * 1000 };
+      if (state.auth?.uid === auth.uid) return;
+      const get = async path => {
+        const res = await fetch(`${FIREBASE.databaseURL.replace(/\/$/, '')}/groups/${g}${path}.json?auth=${auth.token}`);
+        if (res.status === 401) return null; // not rated on the other device
+        if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+        return res.json();
+      };
+      const members = await get('/members');
+      if (!members?.[auth.uid]) throw new Error('unknown');
+      const remote = await Promise.all(Array.from({ length: Math.max(count, 0) }, async (_, i) => {
+        const [day, heard] = await Promise.all([get(`/days/d${i + 1}`), get(`/heard/d${i + 1}`)]);
+        return day?.[auth.uid] || (heard?.[auth.uid] ? { h: true, t: 1 } : null);
+      }));
+      if (state.group) await leave(); // removes this device's own, now superfluous account
+      remote.forEach((a, i) => {
+        const b = state.entries[i];
+        if (!a) { if (b) b.dirty = true; return; }
+        // The newer entry wins, but nothing that only exists on one device gets lost.
+        const [x, y] = b && b.t > a.t ? [b, a] : [a, b || {}];
+        state.entries[i] = { s: x.s || y.s, n: x.n || y.n || '', h: !!(x.h || y.h), t: b ? Date.now() : a.t, dirty: !!b };
+      });
+      Object.assign(state, { name: members[auth.uid] || n, group: g, auth, members, others: {}, heard: {}, memberDirty: false, heardSynced: true, linked: true });
+      store();
+    } finally { linking = false; }
+    renderGroup();
+    refresh();
+    sync();
+  }
+  async function tryConnect(text, say) {
+    const data = parseLink(text);
+    if (!data) { say('Dieser Link ist unvollständig oder ungültig.'); return; }
+    if (!confirm(`Dieses Gerät mit dem Konto „${data.n}“ verbinden? Bewertungen von beiden Geräten werden zusammengeführt.`)) return;
+    say('Einen Moment …');
+    try { await connect(data); say('Verbunden. Beide Geräte sind jetzt ein Konto.'); }
+    catch (e) { console.error(e); say(e.message === 'unknown' || e.status ? 'Der Link gilt nicht mehr. Bitte erstelle auf dem anderen Gerät einen neuen.' : 'Keine Verbindung. Bist du online?'); }
+  }
+  const sayInGroup = t => { const p = $('group').querySelector('[role=status]'); if (p) p.textContent = t; };
+  function openedByLink() {
+    if (!location.hash.startsWith('#geraet=')) return;
+    const text = location.hash;
+    history.replaceState(null, '', location.pathname + location.search);
+    tryConnect(text, sayInGroup);
+  }
+  function linkInput() {
+    const input = el('input', { type: 'text', autocomplete: 'off', spellcheck: false });
+    return el('details', {}, el('summary', { textContent: 'Ich nutze die App schon auf einem anderen Gerät' }),
+      el('p', { className: 'hint', textContent: 'Tippe dort unter „Gruppe“ auf „Weiteres Gerät verbinden“ und schick dir den Link selbst. Öffne ihn hier oder füge ihn ein.' }),
+      el('label', { className: 'field' }, 'Verbindungslink', input),
+      el('div', { className: 'row' }, el('button', { type: 'button', textContent: 'Verbinden', onclick: () => tryConnect(input.value, sayInGroup) })));
+  }
+
   async function leave() {
     const { uid } = await signIn(), patch = { [`members/${uid}`]: null };
     for (const i of Object.keys(state.entries)) patch[`days/d${+i + 1}/${uid}`] = patch[`heard/d${+i + 1}/${uid}`] = null;
     if (running) await running;
-    await db('PATCH', '', patch);
-    Object.assign(state, { group: '', others: {}, heard: {}, members: {}, memberDirty: false });
+    try { await db('PATCH', '', patch); }
+    catch (e) { if (!(state.linked && e.status === 401)) throw e; } // already left on the linked device
+    Object.assign(state, { linked: false, group: '', others: {}, heard: {}, members: {}, memberDirty: false });
     store();
   }
 
@@ -212,13 +299,21 @@ const Notes = (() => {
         try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); msg.textContent = 'Kopiert.'; } }
         catch (e) { if (e.name !== 'AbortError') msg.textContent = 'Teilen ging nicht. Bitte den Code abtippen.'; }
       } });
+      const device = el('button', { type: 'button', textContent: 'Weiteres Gerät verbinden', onclick: async () => {
+        try {
+          const link = await deviceLink();
+          if (navigator.share) await navigator.share({ url: link }); else { await navigator.clipboard.writeText(link); msg.textContent = 'Link kopiert. Öffne ihn auf deinem anderen Gerät.'; }
+        } catch (e) { if (e.name !== 'AbortError') { console.error(e); msg.textContent = 'Das hat nicht geklappt. Bitte versuche es noch einmal.'; } }
+      } });
       const out = el('button', { type: 'button', textContent: 'Gruppe verlassen', onclick: async () => {
-        if (!confirm('Gruppe verlassen? Deine Einträge werden für die anderen gelöscht, bleiben aber auf diesem Handy.')) return;
+        if (!confirm('Gruppe verlassen? Deine Einträge werden für die anderen gelöscht, bleiben aber auf diesem Gerät. Das gilt auch für verbundene Geräte.')) return;
         out.disabled = true;
         try { await leave(); renderGroup(); refresh(); } catch (e) { console.error(e); out.disabled = false; msg.textContent = 'Das hat nicht geklappt. Bist du online?'; }
       } });
       box.replaceChildren(el('h2', { textContent: 'Gruppe' }), el('p', {}, 'Du bist dabei als ', el('strong', { textContent: state.name }), '.'),
-        el('p', { className: 'code', textContent: state.group }), el('div', { className: 'row' }, copy, out), msg);
+        el('p', { className: 'code', textContent: state.group }), el('div', { className: 'row' }, copy, out),
+        el('div', { className: 'row one' }, device), msg,
+        el('p', { className: 'hint', textContent: 'Den Verbindungslink nur dir selbst schicken: Wer ihn öffnet, kann in deinem Namen schreiben.' }), linkInput());
       return;
     }
     $('history').before(box);
@@ -246,7 +341,7 @@ const Notes = (() => {
     box.replaceChildren(el('h2', { textContent: 'Gemeinsam bewerten' }),
       el('p', { className: 'hint', textContent: 'Eine Person gründet die Gruppe und schickt den anderen den Code.' }),
       ...(installed ? [] : [el('p', { className: 'warn', textContent: 'Lege die App zuerst auf den Startbildschirm und tritt dann dort bei. Sonst weiß die App auf dem iPhone später nicht mehr, wer du bist.' })]),
-      form, el('p', { className: 'hint', textContent: 'Name, Sterne und Notizen werden bei Google Firebase gespeichert. Lesen kann sie, wer den Gruppencode hat.' }));
+      form, el('p', { className: 'hint', textContent: 'Name, Sterne und Notizen werden bei Google Firebase gespeichert. Lesen kann sie, wer den Gruppencode hat.' }), linkInput());
   }
 
   function start() {
@@ -256,6 +351,8 @@ const Notes = (() => {
     state.heardSynced = true;
     store();
     sync();
+    openedByLink();
+    addEventListener('hashchange', openedByLink);
     addEventListener('online', sync);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
     setInterval(() => { if (!document.hidden) sync(); }, 30000);

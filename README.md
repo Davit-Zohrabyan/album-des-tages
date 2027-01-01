@@ -13,6 +13,8 @@ Aus WhatsApp heraus öffnet sich der Link manchmal in einem eingebauten Browser.
 
 Sterne, Notizen und Gehört-Häkchen liegen zuerst auf dem Handy und werden über Firebase mit der Gruppe geteilt. Wer ein Album gehört hat, sehen alle in der Gruppe sofort. Sterne und Notizen der anderen gibt die Datenbank erst heraus, wenn man das Album selbst bewertet hat.
 
+Handy und PC als ein Konto nutzen: unter „Gruppe“ auf „Weiteres Gerät verbinden“ tippen und den Link auf dem anderen Gerät öffnen.
+
 1. In der [Firebase-Konsole](https://console.firebase.google.com) ein Projekt im kostenlosen Spark-Tarif anlegen.
 2. **Authentication** → Anmeldemethode → **Anonym** aktivieren.
 3. **Realtime Database** im gesperrten Modus anlegen (Belgien, europe-west1), unter „Regeln“ den Inhalt von `database.rules.json` veröffentlichen.
