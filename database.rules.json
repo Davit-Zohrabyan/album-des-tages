@@ -30,6 +30,16 @@
             }
           }
         },
+        "heard": {
+          "$d": {
+            ".read": "auth != null && root.child('groups').child($g).child('members').child(auth.uid).exists()",
+            ".validate": "$d.matches(/^d([1-9]|[1-4][0-9]|50)$/)",
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && root.child('groups').child($g).child('members').child(auth.uid).exists()",
+              ".validate": "newData.val() === true"
+            }
+          }
+        },
         "$other": { ".validate": false }
       }
     }

@@ -11,7 +11,7 @@ Aus WhatsApp heraus öffnet sich der Link manchmal in einem eingebauten Browser.
 
 ## Gemeinsam bewerten
 
-Sterne, Notizen und Gehört-Häkchen liegen zuerst auf dem Handy und werden über Firebase mit der Gruppe geteilt. Die Einträge der anderen gibt die Datenbank erst heraus, wenn man das Album selbst bewertet hat.
+Sterne, Notizen und Gehört-Häkchen liegen zuerst auf dem Handy und werden über Firebase mit der Gruppe geteilt. Wer ein Album gehört hat, sehen alle in der Gruppe sofort. Sterne und Notizen der anderen gibt die Datenbank erst heraus, wenn man das Album selbst bewertet hat.
 
 1. In der [Firebase-Konsole](https://console.firebase.google.com) ein Projekt im kostenlosen Spark-Tarif anlegen.
 2. **Authentication** → Anmeldemethode → **Anonym** aktivieren.

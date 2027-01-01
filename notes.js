@@ -5,7 +5,7 @@ const Notes = (() => {
   const KEY = 'notes-v1', CODE = /^[A-HJ-NP-Z2-9]{8}$/;
   const enabled = !!(FIREBASE.apiKey && FIREBASE.databaseURL);
   // entries: day index -> { s: stars, n: note, h: heard, t: changed, dirty }
-  const state = Object.assign({ name: '', group: '', memberDirty: false, auth: null, members: {}, entries: {}, others: {} }, read());
+  const state = Object.assign({ name: '', group: '', memberDirty: false, auth: null, members: {}, entries: {}, others: {}, heard: {}, heardSynced: false }, read());
   let current = null; // refs of the panel on screen
   let problem = '';
 
@@ -75,16 +75,22 @@ const Notes = (() => {
       if (sent.length) {
         const patch = {};
         for (const [e, , i] of sent) patch[`days/d${+i + 1}/${uid}`] = { s: e.s || null, n: e.n || null, h: !!e.h, t: e.t };
+        for (const [e, , i] of sent) patch[`heard/d${+i + 1}/${uid}`] = e.h ? true : null;
         await db('PATCH', '', patch);
         for (const [e, t] of sent) if (e.t === t) e.dirty = false; // not changed again meanwhile
       }
       const i = current?.day;
-      if (i !== undefined && state.entries[i]?.s && !state.entries[i].dirty) {
-        const [day, members] = await Promise.all([db('GET', `/days/d${i + 1}`), db('GET', '/members')]);
+      if (i !== undefined) {
+        const rated = state.entries[i]?.s && !state.entries[i].dirty;
+        const [heard, members, day] = await Promise.all([
+          db('GET', `/heard/d${i + 1}`), db('GET', '/members'), rated ? db('GET', `/days/d${i + 1}`) : null]);
         if (state.group !== group) return;
-        delete day?.[uid];
-        state.others[i] = day || {};
+        state.heard[i] = heard || {};
         state.members = members || {};
+        if (rated) {
+          delete day?.[uid];
+          state.others[i] = day || {};
+        }
       }
       problem = '';
     } catch (e) {
@@ -116,12 +122,13 @@ const Notes = (() => {
     const heard = el('input', { type: 'checkbox', checked: !!e.h, onchange: () => change(i, { h: heard.checked }) });
     const note = el('textarea', { rows: 3, maxLength: 500, value: e.n || '', placeholder: 'Lieblingslied, Eindruck, Verriss …', oninput: () => change(i, { n: note.value }) });
     const status = el('p', { className: 'hint', role: 'status' }), others = el('div', { className: 'others' });
-    current = { day: i, rating, heard, status, others };
+    const listeners = el('div', { className: 'listeners', role: 'status' });
+    current = { day: i, rating, heard, listeners, status, others };
     refresh();
     sync();
     return el('section', { className: 'notes' },
       el('h2', { textContent: 'Deine Meinung' }), rating,
-      el('label', { className: 'check' }, heard, 'Gehört'),
+      el('label', { className: 'check' }, heard, 'Ich habe das Album gehört'), listeners,
       el('label', { className: 'field' }, 'Notiz', note), status, others);
   }
 
@@ -137,6 +144,7 @@ const Notes = (() => {
       : problem ? 'Auf dem Handy gespeichert. Hochladen hat nicht geklappt, wird erneut versucht.'
       : 'Wird gespeichert …';
     if (!enabled) return;
+    current.listeners.replaceChildren(...listenerLines(i, !!e.h));
     const box = [el('h2', { textContent: 'Die anderen' })], hint = t => box.push(el('p', { className: 'hint', textContent: t }));
     if (!state.group) hint('Tritt unten einer Gruppe bei, um die Einträge der anderen zu sehen.');
     else if (!e.s) hint('Vergib erst deine Sterne, dann siehst du die Einträge der anderen.');
@@ -159,13 +167,25 @@ const Notes = (() => {
     current.others.replaceChildren(...box);
   }
 
+  // Who has listened is visible to the whole group, independent of ratings.
+  function listenerLines(i, me) {
+    if (!state.group || !state.heard[i]) return [];
+    const uid = state.auth?.uid, yes = me ? ['Du'] : [], no = me ? [] : ['Du'];
+    for (const [id, name] of Object.entries(state.members).sort((a, b) => a[1].localeCompare(b[1], 'de'))) {
+      if (id !== uid) (state.heard[i][id] ? yes : no).push(name);
+    }
+    const line = (label, names) => el('p', {}, el('strong', { textContent: label }), ` ${names.join(', ')}`);
+    if (!no.length) return [line('Alle haben es gehört:', yes)];
+    return [...(yes.length ? [line(`Gehört (${yes.length} von ${yes.length + no.length}):`, yes)] : []), line('Noch offen:', no)];
+  }
+
   // --- Group ---
   const newCode = () => [...crypto.getRandomValues(new Uint8Array(8))].map(b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
 
   async function enter(name, code, create) {
     if (create) await db('PUT', '/created', { '.sv': 'timestamp' }, code);
     else if (!await db('GET', '/created', undefined, code)) throw new Error('unknown');
-    Object.assign(state, { name, group: code, others: {}, members: {} });
+    Object.assign(state, { name, group: code, others: {}, heard: {}, members: {}, heardSynced: true });
     markAllDirty();
     store();
     renderGroup();
@@ -174,10 +194,10 @@ const Notes = (() => {
   }
   async function leave() {
     const { uid } = await signIn(), patch = { [`members/${uid}`]: null };
-    for (const i of Object.keys(state.entries)) patch[`days/d${+i + 1}/${uid}`] = null;
+    for (const i of Object.keys(state.entries)) patch[`days/d${+i + 1}/${uid}`] = patch[`heard/d${+i + 1}/${uid}`] = null;
     if (running) await running;
     await db('PATCH', '', patch);
-    Object.assign(state, { group: '', others: {}, members: {}, memberDirty: false });
+    Object.assign(state, { group: '', others: {}, heard: {}, members: {}, memberDirty: false });
     store();
   }
 
@@ -232,9 +252,13 @@ const Notes = (() => {
   function start() {
     renderGroup();
     if (!enabled) return;
+    if (state.group && !state.heardSynced) markAllDirty(); // joined with an older version: publish existing check marks
+    state.heardSynced = true;
+    store();
+    sync();
     addEventListener('online', sync);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
-    setInterval(() => { if (!document.hidden) sync(); }, 60000);
+    setInterval(() => { if (!document.hidden) sync(); }, 30000);
   }
   return { panel, start, clear: () => { current = null; } };
 })();

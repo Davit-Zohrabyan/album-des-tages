@@ -1,5 +1,5 @@
 'use strict';
-const SHELL = 'shell-v2', COVERS = 'covers-v1';
+const SHELL = 'shell-v3', COVERS = 'covers-v1';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'config.js', 'notes.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
