@@ -1,5 +1,19 @@
 'use strict';
 const TOTAL = DATA.days.length;
+
+// Spotify albums by Rolling Stone rank (chart order, not the order of the days).
+const SPOTIFY = [
+  '6qX4eoPWGteMdJMqGOwPTs', '2CNEkSE8TADXRT2AzcEt1b', '1vz94WpXDVYIEGja8cjFNa', '6YUCc2RiXcEKS9ibuZxjt0', '0ETFjACtuP2ADo6LFhL6HN',
+  '2guirTSEqLizK7j9i1MTTZ', '63k57x0qOkUWEMR0dkMivh', '7nXJ5k4XgRj5OLg9m8V3zc', '4WD4pslu83FF6oMa1e19mF', '3KfWAE3Y0JDa7CNo8ovJWu',
+  '3PRoXYsngSwjEQWR5PsHWR', '1x6guHfwvOGsIQgRK5v5p1', '5WndWfzGwCkHzAbQXVkg2V', '1D0PTM0bg7skufClSUOxTP', '03Mx6yaV7k4bsEmcTH8J49',
+  '5sToefz0yoJSOK9jxxUcgY', '20r762YmB5HeofjMCiPMLv', '6YabPKtZAjxwyWbuO9p4ZD', '7ycBtnsMtyVbbwTfJwRjSP', '6GjwtEZcfenmOf6l18N7T7',
+  '2KwkK7CQpwprFOYh0t3aRw', '2HTbQ0RHwukKVXAlTmCZP2', '4xwx0x7k6c5VuThz5qVqmV', '6QaVfG1pHYl1z15ZxkvVDW', '12n11cgnpjXKLeqrnIERoS',
+  '0OeuSeP8wp8n8OuTqYb61C', '3tQd5mwBtVyxCoEo4htGAV', '2lO9yuuIDgBpSJzxTh3ai8', '1klALx0u4AavZNEvC4LrTL', '7rSZXXHHvIhF4yUFdaOCy9',
+  '1weenld61qoidwYuZ1GESA', '7dK54iZuOxXFarGhXwEXfF', '7pbHoj33gMJ1rTGFwtuDvB', '5jgI8Eminx9MmLBontDWq8', '50o7kf2wLwVmOTVYJOTplm',
+  '2ZytN2cY4Zjrr9ukb2rqTP', '6vdFSyhPjL4dZFkgRtToXH', '4NP1rhnsPdYpnyJP0p0k0L', '1JvXxLsm0PxlGH4LXzqMGq', '48D1hRORqJq52qsnUYZX56',
+  '4l4u9e9jSbotSXNjYfOugy', '6dVIqQ8qmQ5GBnJ9shOYGE', '1p12OAWwudgMqfMzjMvl2a', '3kEtdS2pH6hKcMU9Wioob1', '1XsXHctYSQNyAd9BANCk2B',
+  '6WgGWYw6XXQyLTsWt7tXky', '4X44NrhroDDaWXheAhcvYY', '2mBbV0Ad6B4ydHMZlzAY7S', '5ceB3rxgXqIRpsOvVzTG28', '69CmkikTHkGKdkrUZTtyWl',
+];
 const $ = id => document.getElementById(id);
 const dayStart = i => new Date(2027, 0, 1 + i); // local midnight of day i
 const fmt = (d, o) => d.toLocaleDateString('de-DE', o);
@@ -81,7 +95,7 @@ async function renderStage() {
       el('p', { className: 'meta', textContent: `${a.year}, Platz ${a.rank} bei Rolling Stone` }),
       el('p', { className: 'meta', textContent: `Tag ${i + 1}, ${fmt(dayStart(i), { weekday: 'long', day: 'numeric', month: 'long' })}` }),
       el('nav', { className: 'links', ariaLabel: 'Album suchen bei' },
-        link('Spotify', `https://open.spotify.com/search/${q}/albums`),
+        link('Spotify', `https://open.spotify.com/album/${SPOTIFY[a.rank - 1]}`),
         link('Apple Music', `https://music.apple.com/de/search?term=${q}`),
         link('YouTube Music', `https://music.youtube.com/search?q=${q}`)),
       Notes.panel(i));
