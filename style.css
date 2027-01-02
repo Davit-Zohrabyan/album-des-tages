@@ -84,3 +84,4 @@ h2 { font-size: 22px; }
 .row.one { grid-template-columns: 1fr; margin-top: 8px; }
 details { margin-top: 20px; }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.field textarea { field-sizing: content; min-height: 128px; }

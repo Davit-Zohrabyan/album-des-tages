@@ -120,6 +120,12 @@ const Notes = (() => {
   }
   const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
 
+  // The text box grows with its content. Newer browsers do this in CSS (field-sizing).
+  function grow(t) {
+    if (CSS.supports('field-sizing', 'content') || !t.isConnected) return;
+    if (t.scrollHeight > t.clientHeight) t.style.height = `${t.scrollHeight + 2}px`;
+  }
+
   function panel(i) {
     const e = state.entries[i] || {};
     const rating = el('div', { className: 'stars', role: 'radiogroup', ariaLabel: 'Deine Bewertung' });
@@ -128,7 +134,8 @@ const Notes = (() => {
       rating.append(el('label', {}, input, el('span', { textContent: '★', ariaHidden: 'true' })));
     }
     const heard = el('input', { type: 'checkbox', checked: !!e.h, onchange: () => change(i, { h: heard.checked }) });
-    const note = el('textarea', { rows: 3, maxLength: 500, value: e.n || '', placeholder: 'Lieblingslied, Eindruck, Verriss …', oninput: () => change(i, { n: note.value }) });
+    const note = el('textarea', { rows: 4, maxLength: 5000, value: e.n || '', placeholder: 'Lieblingslied, Eindruck, Verriss …', oninput: () => { change(i, { n: note.value }); grow(note); } });
+    requestAnimationFrame(() => grow(note)); // once it is on the page
     const status = el('p', { className: 'hint', role: 'status' }), others = el('div', { className: 'others' });
     const listeners = el('div', { className: 'listeners', role: 'status' });
     current = { day: i, note, rating, heard, listeners, status, others };
@@ -147,7 +154,7 @@ const Notes = (() => {
       l.classList.toggle('on', k < (e.s || 0));
       l.firstChild.checked = e.s === k + 1;
     });
-    if (document.activeElement !== current.note && current.note.value !== (e.n || '')) current.note.value = e.n || '';
+    if (document.activeElement !== current.note && current.note.value !== (e.n || '')) { current.note.value = e.n || ''; grow(current.note); }
     current.heard.checked = !!e.h;
     current.status.textContent = !e.t ? ''
       : !enabled || !state.group ? 'Auf diesem Handy gespeichert.'

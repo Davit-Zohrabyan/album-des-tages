@@ -23,7 +23,7 @@
               ".write": "auth != null && auth.uid === $uid && root.child('groups').child($g).child('members').child(auth.uid).exists()",
               ".validate": "newData.hasChildren(['t'])",
               "s": { ".validate": "newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4 || newData.val() === 5" },
-              "n": { ".validate": "newData.isString() && newData.val().length <= 500" },
+              "n": { ".validate": "newData.isString() && newData.val().length <= 6000" },
               "h": { ".validate": "newData.isBoolean()" },
               "t": { ".validate": "newData.isNumber()" },
               "$other": { ".validate": false }

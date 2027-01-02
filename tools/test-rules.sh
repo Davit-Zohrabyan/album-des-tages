@@ -40,6 +40,9 @@ t "set own heard mark"               200 PUT   "$G/heard/d2/$UA" "$TA" "true"
 t "heard mark visible without rating" 200 GET  "$G/heard/d2" "$TB"
 t "cannot set others' heard mark"    401 PUT   "$G/heard/d2/$UA" "$TB" "true"
 t "only true allowed"                401 PUT   "$G/heard/d2/$UB" "$TB" "5"
+L=$(head -c 5000 /dev/zero | tr "\0" x)
+t "long note accepted"               200 PUT   "$G/days/d1/$UB" "$TB" "{\"s\":5,\"n\":\"$L\",\"t\":1}"
+t "overlong note refused"            401 PUT   "$G/days/d1/$UB" "$TB" "{\"s\":5,\"n\":\"$L$L\",\"t\":1}"
 t "leave (A)"                        200 PATCH "$G" "$TA" "{\"members/$UA\":null,\"heard/d2/$UA\":null,\"days/d1/$UA\":null,\"days/d50/$UA\":null}"
 t "leave (B)"                        200 PATCH "$G" "$TB" "{\"members/$UB\":null,\"days/d1/$UB\":null}"
 for T in "$TA" "$TB"; do curl -s -m 15 -o /dev/null -H 'Content-Type: application/json' -d "{\"idToken\":\"$T\"}" "$IT:delete?key=$K"; done
